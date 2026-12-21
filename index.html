@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANAM | Official Luxury Apparel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Announcement Bar */
+    .top-bar {
+      background-color: #111111;
+      color: #ffffff;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e5e5e5;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111111;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      color: #111111;
+      text-decoration: none;
+      padding-left: 0.35em; /* visual centering */
+    }
+
+    .nav-right a {
+      text-decoration: none;
+      color: #111111;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid #111111;
+      padding: 6px 12px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-right a:hover {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 82vh;
+      min-height: 520px;
+      background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      padding: 48px 20px;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.15) 60%, rgba(0, 0, 0, 0.2) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero-subtitle {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(32px, 6vw, 54px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .btn-luxury {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: #ffffff;
+      color: #111111;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .btn-luxury:hover {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    /* Section Header */
+    .section {
+      padding: 64px 20px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-header p {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #666666;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px 24px;
+    }
+
+    .product-card {
+      text-align: center;
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: #f4f4f4;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .product-name {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .product-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: #444444;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .size-select {
+      padding: 8px 12px;
+      border: 1px solid #d4d4d4;
+      background: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+    .order-btn {
+      display: inline-block;
+      padding: 9px 18px;
+      background-color: #111111;
+      color: #ffffff;
+      border: 1px solid #111111;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .order-btn:hover {
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+    /* Editorial Split Banner */
+    .editorial-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: #f6f5f2;
+      margin-top: 24px;
+    }
+
+    .editorial-img img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .editorial-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px 32px;
+    }
+
+    .editorial-text h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .editorial-text p {
+      font-size: 13px;
+      color: #555555;
+      max-width: 380px;
+      margin-bottom: 28px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111111;
+      color: #ffffff;
+      padding: 60px 20px 32px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      letter-spacing: 0.4em;
+      padding-left: 0.4em;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .footer-links a {
+      color: #cccccc;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: #888888;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .brand-logo {
+        font-size: 22px;
+      }
+      .editorial-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    Complimentary Express Shipping Across India &bull; Order Directly on WhatsApp
+  </div>
+
+  <!-- Navigation Header -->
+  <header>
+    <nav class="nav-links">
+      <a href="#collection">Collection</a>
+      <a href="#story">The House</a>
+    </nav>
+    <a href="#" class="brand-logo">ANAM</a>
+    <div class="nav-right">
+      <a href="#collection">Shop</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">Signature Edit &bull; 2026</p>
+      <h1 class="hero-title">Timeless Form</h1>
+      <a href="#collection" class="btn-luxury">Explore Collection</a>
+    </div>
+  </section>
+
+  <!-- Product Grid Section -->
+  <section class="section" id="collection">
+    <div class="section-header">
+      <p>Curated Apparel</p>
+      <h2>Ready-to-Wear</h2>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80" alt="ANAM Structured Blazer">
+        </div>
+        <div class="product-name">ANAM Structured Jacket</div>
+        <div class="product-price">₹3,499</div>
+        <div>
+          <select class="size-select" id="size-1">
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+          <button class="order-btn" onclick="orderWhatsApp('ANAM Structured Jacket', '₹3,499', 'size-1')">Order</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="ANAM Tailored Coat">
+        </div>
+        <div class="product-name">ANAM Heritage Coat</div>
+        <div class="product-price">₹4,999</div>
+        <div>
+          <select class="size-select" id="size-2">
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+          <button class="order-btn" onclick="orderWhatsApp('ANAM Heritage Coat', '₹4,999', 'size-2')">Order</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="ANAM Signature Co-ord">
+        </div>
+        <div class="product-name">ANAM Monogram Set</div>
+        <div class="product-price">₹2,799</div>
+        <div>
+          <select class="size-select" id="size-3">
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+          <button class="order-btn" onclick="orderWhatsApp('ANAM Monogram Set', '₹2,799', 'size-3')">Order</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=80" alt="ANAM Silk Shirt">
+        </div>
+        <div class="product-name">ANAM Essential Shirt</div>
+        <div class="product-price">₹1,999</div>
+        <div>
+          <select class="size-select" id="size-4">
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+          <button class="order-btn" onclick="orderWhatsApp('ANAM Essential Shirt', '₹1,999', 'size-4')">Order</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Editorial Brand Story Section -->
+  <section class="editorial-banner" id="story">
+    <div class="editorial-img">
+      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1000&q=80" alt="ANAM Atelier">
+    </div>
+    <div class="editorial-text">
+      <h3>The House of ANAM</h3>
+      <p>Crafted for modern elegance. Each piece balances sharp tailoring with effortless everyday comfort, delivered directly from our studio to your wardrobe.</p>
+      <a href="#collection" class="order-btn">Discover More</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">ANAM</div>
+    <div class="footer-links">
+      <a href="#collection">Shop</a>
+      <a href="#story">About</a>
+      <a href="https://wa.me/919876543210" target="_blank">WhatsApp Concierge</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 ANAM. All Rights Reserved.</p>
+  </footer>
+
+  <!-- WhatsApp Order Script -->
+  <script>
+    function orderWhatsApp(productName, price, sizeId) {
+      // Apna WhatsApp number yahan daalo (91 + 10 digit number, bina + ya space ke)
+      const phoneNumber = "919876543210";
+      const size = document.getElementById(sizeId).value;
+      const message = `Hello ANAM, mujhe yeh order karna hai:\n\nProduct: ${productName}\nSize: ${size}\nPrice: ${price}\n\nPlease availability aur payment details share karein.`;
+      const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
